@@ -1,0 +1,338 @@
+[
+  {
+    "cca3": "KAZ",
+    "cca2": "KZ",
+    "name": {
+      "common": "Kazakhstan",
+      "official": "Republic of Kazakhstan"
+    },
+    "translations": {
+      "rus": {
+        "official": "Республика Казахстан",
+        "common": "Казахстан"
+      }
+    },
+    "capital": [
+      "Astana"
+    ],
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "area": 2724900,
+    "landlocked": true,
+    "borders": [
+      "CHN",
+      "KGZ",
+      "RUS",
+      "TKM",
+      "UZB"
+    ],
+    "latlng": [
+      48,
+      68
+    ],
+    "flag": "🇰🇿"
+  },
+  {
+    "cca3": "RUS",
+    "cca2": "RU",
+    "name": {
+      "common": "Russia",
+      "official": "Russian Federation"
+    },
+    "translations": {
+      "rus": {
+        "official": "Российская Федерация",
+        "common": "Россия"
+      }
+    },
+    "capital": [
+      "Moscow"
+    ],
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "area": 17098242,
+    "landlocked": false,
+    "borders": [
+      "AZE",
+      "BLR",
+      "CHN",
+      "EST",
+      "FIN",
+      "GEO",
+      "KAZ",
+      "PRK",
+      "LVA",
+      "LTU",
+      "MNG",
+      "NOR",
+      "POL",
+      "UKR"
+    ],
+    "latlng": [
+      60,
+      100
+    ],
+    "flag": "🇷🇺"
+  },
+  {
+    "cca3": "CHN",
+    "cca2": "CN",
+    "name": {
+      "common": "China",
+      "official": "People's Republic of China"
+    },
+    "translations": {
+      "rus": {
+        "official": "Народная Республика Китай",
+        "common": "Китай"
+      }
+    },
+    "capital": [
+      "Beijing"
+    ],
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "area": 9706961,
+    "landlocked": false,
+    "borders": [
+      "AFG",
+      "BTN",
+      "MMR",
+      "HKG",
+      "IND",
+      "KAZ",
+      "NPL",
+      "PRK",
+      "KGZ",
+      "LAO",
+      "MAC",
+      "MNG",
+      "PAK",
+      "RUS",
+      "TJK",
+      "VNM"
+    ],
+    "latlng": [
+      35,
+      105
+    ],
+    "flag": "🇨🇳"
+  },
+  {
+    "cca3": "KGZ",
+    "cca2": "KG",
+    "name": {
+      "common": "Kyrgyzstan",
+      "official": "Kyrgyz Republic"
+    },
+    "translations": {
+      "rus": {
+        "official": "Кыргызская Республика",
+        "common": "Киргизия"
+      }
+    },
+    "capital": [
+      "Bishkek"
+    ],
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "area": 199951,
+    "landlocked": true,
+    "borders": [
+      "CHN",
+      "KAZ",
+      "TJK",
+      "UZB"
+    ],
+    "latlng": [
+      41,
+      75
+    ],
+    "flag": "🇰🇬"
+  },
+  {
+    "cca3": "UZB",
+    "cca2": "UZ",
+    "name": {
+      "common": "Uzbekistan",
+      "official": "Republic of Uzbekistan"
+    },
+    "translations": {
+      "rus": {
+        "official": "Республика Узбекистан",
+        "common": "Узбекистан"
+      }
+    },
+    "capital": [
+      "Tashkent"
+    ],
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "area": 447400,
+    "landlocked": true,
+    "borders": [
+      "AFG",
+      "KAZ",
+      "KGZ",
+      "TJK",
+      "TKM"
+    ],
+    "latlng": [
+      41,
+      64
+    ],
+    "flag": "🇺🇿"
+  },
+  {
+    "cca3": "TKM",
+    "cca2": "TM",
+    "name": {
+      "common": "Turkmenistan",
+      "official": "Turkmenistan"
+    },
+    "translations": {
+      "rus": {
+        "official": "Туркменистан",
+        "common": "Туркмения"
+      }
+    },
+    "capital": [
+      "Ashgabat"
+    ],
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "area": 488100,
+    "landlocked": true,
+    "borders": [
+      "AFG",
+      "IRN",
+      "KAZ",
+      "UZB"
+    ],
+    "latlng": [
+      40,
+      60
+    ],
+    "flag": "🇹🇲"
+  },
+  {
+    "cca3": "MNG",
+    "cca2": "MN",
+    "name": {
+      "common": "Mongolia",
+      "official": "Mongolia"
+    },
+    "translations": {
+      "rus": {
+        "official": "Монголия",
+        "common": "Монголия"
+      }
+    },
+    "capital": [
+      "Ulan Bator"
+    ],
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "area": 1564110,
+    "landlocked": true,
+    "borders": [
+      "CHN",
+      "RUS"
+    ],
+    "latlng": [
+      46,
+      105
+    ],
+    "flag": "🇲🇳"
+  },
+  {
+    "cca3": "AUS",
+    "cca2": "AU",
+    "name": {
+      "common": "Australia",
+      "official": "Commonwealth of Australia"
+    },
+    "translations": {
+      "rus": {
+        "official": "Содружество Австралии",
+        "common": "Австралия"
+      }
+    },
+    "capital": [
+      "Canberra"
+    ],
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "area": 7692024,
+    "landlocked": false,
+    "borders": [],
+    "latlng": [
+      -27,
+      133
+    ],
+    "flag": "🇦🇺"
+  },
+  {
+    "cca3": "LKA",
+    "cca2": "LK",
+    "name": {
+      "common": "Sri Lanka",
+      "official": "Democratic Socialist Republic of Sri Lanka"
+    },
+    "translations": {
+      "rus": {
+        "official": "Демократическая Социалистическая Республика Шри-Ланка",
+        "common": "Шри-Ланка"
+      }
+    },
+    "capital": [
+      "Colombo"
+    ],
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "area": 65610,
+    "landlocked": false,
+    "borders": [
+      "IND"
+    ],
+    "latlng": [
+      7,
+      81
+    ],
+    "flag": "🇱🇰"
+  },
+  {
+    "cca3": "IND",
+    "cca2": "IN",
+    "name": {
+      "common": "India",
+      "official": "Republic of India"
+    },
+    "translations": {
+      "rus": {
+        "official": "Республика Индия",
+        "common": "Индия"
+      }
+    },
+    "capital": [
+      "New Delhi"
+    ],
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "area": 3287590,
+    "landlocked": false,
+    "borders": [
+      "BGD",
+      "BTN",
+      "MMR",
+      "CHN",
+      "NPL",
+      "PAK"
+    ],
+    "latlng": [
+      20,
+      77
+    ],
+    "flag": "🇮🇳"
+  }
+]
