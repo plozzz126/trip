@@ -27,7 +27,7 @@ export function Block({ title, block, onRetry, children }) {
       {!block && <p className="muted" role="status">Загружаем…</p>}
       {block?.status === 'error' && (
         <p className="error" role="alert">
-          {block.message} {onRetry && <button onClick={onRetry}>Повторить</button>}
+          {block.message} {block.canRetry && <button onClick={onRetry}>Повторить</button>}
         </p>
       )}
       {block?.stale && <p className="stale">Не удалось обновить. Данные от {formatMoment(block.savedAt)}.</p>}

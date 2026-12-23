@@ -16,12 +16,13 @@ export const BLOCKS = Object.keys(LOADERS)
 /** Сегодня по UTC: по этой же дате Open-Meteo считает допустимый диапазон прогноза. */
 export const todayUTC = () => new Date().toISOString().slice(0, 10)
 
-/** Один блок: { status: 'ok', data, savedAt, stale } или { status: 'error', message }. Никогда не бросает. */
+/** Один блок: { status: 'ok', data, savedAt, stale } или { status: 'error', message, canRetry }. Никогда не бросает. */
 export async function loadBlock(name, country, dates, today = todayUTC()) {
   try {
     return { status: 'ok', ...(await LOADERS[name](country, dates, today)) }
   } catch (err) {
-    return { status: 'error', message: err.message }
+    // 404 — данных просто нет: повторный запрос ничего не изменит
+    return { status: 'error', message: err.message, canRetry: err.status !== 404 }
   }
 }
 

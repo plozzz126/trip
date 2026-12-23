@@ -85,7 +85,7 @@ describe('loadTrip', () => {
     routes['cdn.jsdelivr.net'] = () => { throw new TypeError('Failed to fetch') }
     const seen = []
     const r = await api.loadTrip(TUR, dates, { today, onBlock: (name) => seen.push(name) })
-    expect(r.holidays).toEqual({ status: 'error', message: 'Праздники: ошибка сервера 500.' })
+    expect(r.holidays).toEqual({ status: 'error', message: 'Праздники: ошибка сервера 500.', canRetry: true })
     expect(r.rates.message).toContain('нет связи')
     expect([r.weather.status, r.wiki.status]).toEqual(['ok', 'ok'])
     expect(seen.sort()).toEqual(['holidays', 'rates', 'weather', 'wiki'])
@@ -128,7 +128,7 @@ describe('loadTrip', () => {
 
   it('столицы нет в наборе стран → понятная ошибка без запросов', async () => {
     const r = await api.loadBlock('weather', { ...TUR, capital: [] }, dates, today)
-    expect(r.status).toBe('error')
+    expect(r).toMatchObject({ status: 'error', canRetry: false })
     expect(urls).toHaveLength(0)
   })
 })
