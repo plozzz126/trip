@@ -17,7 +17,7 @@ function Day({ date, day, archive, isPast }) {
           <span className="temp">{Math.round(day.tmax)}°</span>
           <span className={`score ${level(score)}`} title="Оценка дня из 100">{score}</span>
           <span className="muted details">
-            {day.rainProb !== null && <>дождь {day.rainProb} % · </>}солнце {formatSun(day.sunSec)}{day.windMax !== null && <> · ветер {Math.round(day.windMax)} км/ч</>}
+            {day.rainProb !== null && <>дождь {day.rainProb} % · </>}солнце {formatSun(day.sunSec)}{day.windMax !== null && <> · ветер {Math.round(day.windMax)}{'\u00a0'}км/ч</>}
           </span>
         </>
       ) : (

@@ -88,7 +88,7 @@ function Trip({ trip, country, setDaily }) {
         <div>
           <h1>{countryName(country)}</h1>
           <p className="muted">
-            {country.capital?.[0] && `${country.capital[0]} · `}{formatRange(start, end)} · {dates.length} {pluralRu(dates.length, ['день', 'дня', 'дней'])}
+            {country.capital?.[0] && `${country.capital[0]} · `}{formatRange(start, end)} · {dates.length}{'\u00a0'}{pluralRu(dates.length, ['день', 'дня', 'дней'])}
           </p>
         </div>
       </div>
