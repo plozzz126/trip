@@ -27,9 +27,10 @@ self.addEventListener('fetch', (e) => {
           e.waitUntil(saveShell().catch(() => {}))
           return res
         })
-        .catch(() => caches.match('/')),
+        .catch(() => caches.match('/', { ignoreVary: true })),
     )
   } else {
-    e.respondWith(caches.match(e.request).then((hit) => hit ?? fetch(e.request)))
+    // ignoreVary: скрипты запрашиваются с заголовком Origin, а сохранены без него — иначе при «Vary: Origin» не найдутся
+    e.respondWith(caches.match(e.request, { ignoreVary: true }).then((hit) => hit ?? fetch(e.request)))
   }
 })
