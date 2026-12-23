@@ -49,14 +49,17 @@ export function nextWeekend(todayISO) {
   return [isoUTC(saturday), isoUTC(saturday + DAY_MS)]
 }
 
-/** Один адрес прогноза на все места: координаты через запятую в порядке мест. */
-export function buildForecastUrl(places, startISO, endISO) {
+/**
+ * Один адрес прогноза на все места: координаты через запятую в порядке мест.
+ * timezone — для МП11: сутки столицы считаются по её времени ('auto'), по умолчанию всё как в МП8.
+ */
+export function buildForecastUrl(places, startISO, endISO, timezone = TIMEZONE) {
   if (!Array.isArray(places) || places.length === 0) return null
   const latitude = places.map((p) => p.lat).join(',')
   const longitude = places.map((p) => p.lon).join(',')
   return (
     `${FORECAST_URL}?latitude=${latitude}&longitude=${longitude}` +
-    `&daily=${DAILY_VARS}&timezone=${TIMEZONE}&start_date=${startISO}&end_date=${endISO}`
+    `&daily=${DAILY_VARS}&timezone=${timezone}&start_date=${startISO}&end_date=${endISO}`
   )
 }
 
