@@ -1,16 +1,116 @@
-# React + Vite
+# Планировщик поездки
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Мини-проект № 11, итоговое MVP блока. Пользователь выбирает страну, даты и расходы в день, а приложение собирает на одной странице всё для решения «ехать или нет»: маршрут по суше и число границ, погоду в столице, праздники на даты поездки и бюджет в тенге. Поездки сохраняются, ими можно поделиться ссылкой.
 
-Currently, two official plugins are available:
+- Сайт: САЙТ
+- Репозиторий: https://github.com/plozzz126/trip
+- Студент: Пан Роман Сергеевич, группа 242P
+- Уровень: **продвинутый**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Вариант
 
-## React Compiler
+| № | Страна | Задача варианта |
+|---|--------|-----------------|
+| 1 | `TUR` Турция | Сравнение двух сохранённых поездок рядом: дни, погода, праздники, бюджет в ₸ |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Страна задана в [`src/config.js`](src/config.js) и подставляется в новую поездку. Сравнение находится на странице `/trips`, расчёт — функции `summarizeTrip` и `compareTrips` в [`src/lib/compare.js`](src/lib/compare.js).
 
-## Expanding the Oxlint configuration
+## Запуск
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev      # разработка
+npm test         # все тесты, включая МП7 и МП8
+npm run build    # сборка в dist/
+```
+
+## Маршруты
+
+| Адрес | Что там |
+|-------|---------|
+| `/` | Новая поездка: поиск страны, даты, сумма в день. Ниже — недавно открытые поездки |
+| `/trip?c=TUR&s=2027-03-01&e=2027-03-05&d=1500` | Поездка: дорога, бюджет, праздники, справка, погода по дням |
+| `/trips` | Сохранённые поездки: сумма в день, удаление, ссылка, сравнение двух рядом |
+| `/compare` | Рейтинг двух или трёх направлений на одни даты, веса задаёт пользователь |
+| всё остальное | 404 |
+
+## Как устроено
+
+| Папка | Что внутри |
+|-------|------------|
+| [`src/lib/trip.js`](src/lib/trip.js) | Контракт МП11, только чистые функции |
+| [`src/lib/borders.js`](src/lib/borders.js), [`src/lib/weekend.js`](src/lib/weekend.js) | Модули МП7 и МП8 со своими тестами |
+| [`src/api/`](src/api) | По модулю на сервис, общий кеш и `loadTrip` |
+| [`src/state/`](src/state) | Набор стран, сохранённые поездки, хук `useTrip` |
+
+В `weekend.js` одно изменение: у `buildForecastUrl` появился необязательный параметр `timezone`. В МП8 сутки считались по времени Алматы. Для Токио это давало вероятность дождя 94 % вместо 19 % на 23 декабря 2026, поэтому для столицы передаётся `auto`. Без параметра функция работает как раньше.
+
+### Запросы и кеш
+
+`loadTrip` запускает четыре независимых блока одновременно через `Promise.allSettled`. Готовый блок сразу появляется на странице и не ждёт остальных. Внутри блока погоды запросы идут цепочкой: столица → координаты → прогноз.
+
+| Данные | Срок кеша |
+|--------|-----------|
+| Набор стран, курсы, праздники, справка, архив погоды | 24 часа |
+| Прогноз | 30 минут |
+| Координаты столицы | 30 дней |
+
+Сумма в день в запросах не участвует, поэтому её изменение даёт 0 запросов. Если сеть недоступна, показывается старая запись с пометкой «Данные от …». Файлы самого сайта хранит service worker ([`public/sw.js`](public/sw.js)), так что страница открывается и без интернета.
+
+### Рейтинг направлений
+
+Каждая часть — от 0 до 100: погода — средний `dayScore`, бюджет — самый дешёвый вариант получает 100, вдвое более дорогой 50, праздники — доля обычных дней. Часть без данных не учитывается, её вес делится между остальными.
+
+## Журнал данных: Турция
+
+Ответы получены 23 декабря 2026 и сохранены в [`src/lib/fixtures/`](src/lib/fixtures).
+
+### (а) Валюта
+
+```json
+{ "cca3": "TUR", "cca2": "TR", "currencies": { "TRY": { "name": "Turkish lira", "symbol": "₺" } } }
+```
+
+`currencyOf` выбрал `TRY`. Валюта у Турции одна, и её код начинается с `TR` — это `cca2` страны.
+
+### (б) Геокодинг столицы
+
+Запрос `name=Ankara&count=10` вернул **10 результатов**: один в Турции, один в Словении и восемь на Мадагаскаре.
+
+```json
+[
+  { "name": "Ankara", "latitude": 39.91987, "longitude": 32.85427, "country_code": "TR", "feature_code": "PPLC" },
+  { "name": "Ankaran", "latitude": 45.57902, "longitude": 13.73616, "country_code": "SI", "feature_code": "PPLA" },
+  { "name": "Ankara", "latitude": -25.46667, "longitude": 45.68333, "country_code": "MG", "feature_code": "PPL" }
+]
+```
+
+Выбран первый: `country_code` равен `TR`, `feature_code` равен `PPLC`. Для других стран столица находится не всегда: например, на «City of San Marino» геокодинг ничего не возвращает. Тогда блок погоды объясняет причину, а остальная страница работает.
+
+### (в) Праздники
+
+Турция в Nager.Date есть: `/PublicHolidays/2027/TR` отвечает 200, в списке 14 записей.
+
+```json
+[
+  { "date": "2027-03-10", "localName": "Ramazan Bayramı 1. Gün (Tentative Date)", "name": "Eid al-Fitr First Day (Tentative Date)" },
+  { "date": "2027-05-19", "name": "Atatürk Commemoration & Youth Day" },
+  { "date": "2027-05-19", "name": "Eid al-Adha Fourth Day (Tentative Date)" }
+]
+```
+
+- На 19 мая приходится два праздника. `holidaysInTrip` оставляет первую запись.
+- Даты байрамов предварительные. На странице вместо `(Tentative Date)` написано «дата предварительная».
+- Если страны в сервисе нет, ответ бывает разным: для ОАЭ, Таиланда и Индии — **204 с пустым телом**, для несуществующего кода — 404. Оба случая показываются как «В Nager.Date нет праздников этой страны».
+
+### (г) Курс
+
+```json
+{ "date": "2026-12-23", "kzt": { "try": 0.11129046, "usd": 0.0021613078 } }
+```
+
+Курс есть: 1 ₸ = 0.11129046 TRY, то есть 1 TRY ≈ 8,99 ₸. Проверка: 1500 ÷ 0.11129046 = 13 478,24 ₸.
+
+## Тесты
+
+112 тестов: 54 перенесены из МП7 и МП8, 58 написаны для этого проекта (контракт, запросы и кеш, сравнение, хранилище, проверка дат). ИИ использовался, его ошибки описаны в [PROMPTS.md](PROMPTS.md).

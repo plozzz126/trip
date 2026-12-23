@@ -1,0 +1,250 @@
+[
+ {
+  "cca3": "ATA",
+  "cca2": "AQ",
+  "name": {
+   "common": "Antarctica"
+  },
+  "translations": {
+   "rus": {
+    "official": "Антарктида",
+    "common": "Антарктида"
+   }
+  },
+  "capital": [],
+  "currencies": {},
+  "borders": []
+ },
+ {
+  "cca3": "JPN",
+  "cca2": "JP",
+  "name": {
+   "common": "Japan"
+  },
+  "translations": {
+   "rus": {
+    "official": "Япония",
+    "common": "Япония"
+   }
+  },
+  "capital": [
+   "Tokyo"
+  ],
+  "currencies": {
+   "JPY": {
+    "name": "Japanese yen",
+    "symbol": "¥"
+   }
+  },
+  "borders": []
+ },
+ {
+  "cca3": "KAZ",
+  "cca2": "KZ",
+  "name": {
+   "common": "Kazakhstan"
+  },
+  "translations": {
+   "rus": {
+    "official": "Республика Казахстан",
+    "common": "Казахстан"
+   }
+  },
+  "capital": [
+   "Astana"
+  ],
+  "currencies": {
+   "KZT": {
+    "name": "Kazakhstani tenge",
+    "symbol": "₸"
+   }
+  },
+  "borders": [
+   "CHN",
+   "KGZ",
+   "RUS",
+   "TKM",
+   "UZB"
+  ]
+ },
+ {
+  "cca3": "MAC",
+  "cca2": "MO",
+  "name": {
+   "common": "Macau"
+  },
+  "translations": {
+   "rus": {
+    "official": "Специальный административный район Макао Китайской Народной Республики Китай",
+    "common": "Макао"
+   }
+  },
+  "capital": [],
+  "currencies": {
+   "MOP": {
+    "name": "Macanese pataca",
+    "symbol": "P"
+   }
+  },
+  "borders": [
+   "CHN"
+  ]
+ },
+ {
+  "cca3": "PAN",
+  "cca2": "PA",
+  "name": {
+   "common": "Panama"
+  },
+  "translations": {
+   "rus": {
+    "official": "Республика Панама",
+    "common": "Панама"
+   }
+  },
+  "capital": [
+   "Panama City"
+  ],
+  "currencies": {
+   "PAB": {
+    "name": "Panamanian balboa",
+    "symbol": "B/."
+   },
+   "USD": {
+    "name": "United States dollar",
+    "symbol": "$"
+   }
+  },
+  "borders": [
+   "COL",
+   "CRI"
+  ]
+ },
+ {
+  "cca3": "PSE",
+  "cca2": "PS",
+  "name": {
+   "common": "Palestine"
+  },
+  "translations": {
+   "rus": {
+    "official": "Государство Палестина",
+    "common": "Палестина"
+   }
+  },
+  "capital": [
+   "Ramallah"
+  ],
+  "currencies": {
+   "EGP": {
+    "name": "Egyptian pound",
+    "symbol": "E£"
+   },
+   "ILS": {
+    "name": "Israeli new shekel",
+    "symbol": "₪"
+   },
+   "JOD": {
+    "name": "Jordanian dinar",
+    "symbol": "JD"
+   }
+  },
+  "borders": [
+   "ISR",
+   "EGY",
+   "JOR"
+  ]
+ },
+ {
+  "cca3": "TUR",
+  "cca2": "TR",
+  "name": {
+   "common": "Türkiye"
+  },
+  "translations": {
+   "rus": {
+    "official": "Республика Турции",
+    "common": "Турция"
+   }
+  },
+  "capital": [
+   "Ankara"
+  ],
+  "currencies": {
+   "TRY": {
+    "name": "Turkish lira",
+    "symbol": "₺"
+   }
+  },
+  "borders": [
+   "ARM",
+   "AZE",
+   "BGR",
+   "GEO",
+   "GRC",
+   "IRN",
+   "IRQ",
+   "SYR"
+  ]
+ },
+ {
+  "cca3": "ZWE",
+  "cca2": "ZW",
+  "name": {
+   "common": "Zimbabwe"
+  },
+  "translations": {
+   "rus": {
+    "official": "Республика Зимбабве",
+    "common": "Зимбабве"
+   }
+  },
+  "capital": [
+   "Harare"
+  ],
+  "currencies": {
+   "BWP": {
+    "name": "Botswana pula",
+    "symbol": "P"
+   },
+   "CNY": {
+    "name": "Chinese yuan",
+    "symbol": "¥"
+   },
+   "EUR": {
+    "name": "Euro",
+    "symbol": "€"
+   },
+   "GBP": {
+    "name": "British pound",
+    "symbol": "£"
+   },
+   "INR": {
+    "name": "Indian rupee",
+    "symbol": "₹"
+   },
+   "JPY": {
+    "name": "Japanese yen",
+    "symbol": "¥"
+   },
+   "USD": {
+    "name": "United States dollar",
+    "symbol": "$"
+   },
+   "ZAR": {
+    "name": "South African rand",
+    "symbol": "Rs"
+   },
+   "ZWB": {
+    "name": "Zimbabwean bonds",
+    "symbol": "$"
+   }
+  },
+  "borders": [
+   "BWA",
+   "MOZ",
+   "ZAF",
+   "ZMB"
+  ]
+ }
+]
